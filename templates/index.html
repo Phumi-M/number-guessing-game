@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Number Guessing Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient--top" aria-hidden="true"></div>
+  <div class="ambient ambient--corner" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="site-header">
+      <div class="site-header__brand">
+        <p class="eyebrow shine-text">NUMBER GUESSING GAME</p>
+        <div class="header-rule" aria-hidden="true"></div>
+      </div>
+      <span class="section-tag">01 / GAME</span>
+    </header>
+
+    <main class="layout">
+      <section class="hero card card--feature">
+        <div class="hero__content">
+          <p class="hero-label">CHALLENGE YOUR MIND</p>
+          <h1 class="hero-title">Can you guess the number?</h1>
+          <p class="hero-copy">
+            I'm thinking of a number between <span id="range-min">1</span> and
+            <span id="range-max">100</span>. Can you find it?
+          </p>
+        </div>
+        <div class="hero__ornament" aria-hidden="true">
+          <span class="ornament-ring"></span>
+          <span class="ornament-digit">100</span>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Game statistics">
+        <article class="stat card">
+          <p class="stat-value" id="stat-attempts">0</p>
+          <p class="stat-label">Attempts</p>
+        </article>
+        <article class="stat card">
+          <p class="stat-value" id="stat-wins">0</p>
+          <p class="stat-label">Wins</p>
+        </article>
+        <article class="stat card stat--highlight">
+          <p class="stat-value" id="stat-best">—</p>
+          <p class="stat-label">Best score</p>
+        </article>
+      </section>
+
+      <section class="play card">
+        <div class="play-header">
+          <div>
+            <h2 class="play-title">Make your guess</h2>
+            <p class="play-hint">ENTER A NUMBER FROM <span id="hint-range">1–100</span></p>
+          </div>
+          <div class="play-badge" aria-hidden="true">?</div>
+        </div>
+
+        <form id="guess-form" class="guess-form" novalidate>
+          <label class="field">
+            <span class="field-label">Your number</span>
+            <input
+              type="number"
+              id="guess-input"
+              name="guess"
+              min="1"
+              max="100"
+              placeholder="e.g. 50"
+              autocomplete="off"
+              required
+            >
+          </label>
+          <button type="submit" class="btn btn--gold" id="submit-btn">
+            <span>Submit Guess</span>
+          </button>
+        </form>
+
+        <div class="feedback" id="feedback" role="status" aria-live="polite">
+          Your feedback will appear here.
+        </div>
+
+        <button type="button" class="btn btn--ghost hidden" id="new-game-btn">Play again</button>
+      </section>
+
+      <section class="history card">
+        <div class="history-header">
+          <h2 class="history-title">Recent game history</h2>
+          <button type="button" class="link-gold" id="view-all-btn">View all</button>
+        </div>
+        <ul class="history-list" id="history-list">
+          <li class="history-empty" id="history-empty">No games played yet</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span class="site-footer__line" aria-hidden="true"></span>
+      <p>Guess · Learn · Beat your best</p>
+    </footer>
+  </div>
+
+  <dialog class="modal" id="history-modal">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2>All completed games</h2>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <ul class="modal-list" id="modal-history-list"></ul>
+    </div>
+  </dialog>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
